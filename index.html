@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chance Court</title>
+<link rel="icon" id="fav" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<img id="logo" alt="Chance Court">
+<h1 id="court">Chance Court</h1>
+<button class="tbtn" id="langBtn" type="button">English</button>
+<button class="tbtn" id="adminBtn" type="button" hidden></button>
+</header>
+<main id="app" class="loading">
+<section id="publicView">
+<div class="prices">
+<div class="price"><span data-t="beach"></span><b>200 <svg class="sar" viewBox="0 0 1256 1300" aria-label="SAR"><path d="M750 1119C730 1163 716 1211 711 1262C711 1262 1136 1172 1136 1172C1156 1127 1169 1079 1174 1028C1174 1028 750 1119 750 1119ZM1136 901L1136 901C1156 857 1169 809 1174 758C1174 758 843 828 843 828C843 828 843 693 843 693C843 693 1136 631 1136 631C1156 587 1169 538 1174 488C1174 488 843 558 843 558C843 558 843 72 843 72C793 100 748 138 711 183C711 183 711 586 711 586C711 586 579 614 579 614C579 614 579 6 579 6C528 34 483 72 447 117C447 117 447 642 447 642C447 642 151 705 151 705C131 750 117 798 112 849C112 849 447 777 447 777C447 777 447 948 447 948C447 948 88 1024 88 1024C68 1068 55 1117 50 1167C50 1167 425 1088 425 1088C456 1081 482 1063 499 1038C499 1038 568 936 568 936L568 936C575 926 579 913 579 899C579 899 579 749 579 749C579 749 711 721 711 721C711 721 711 992 711 992C711 992 1136 901 1136 901Z"/></svg></b></div>
+<div class="price"><span data-t="six"></span><b>250 <svg class="sar" viewBox="0 0 1256 1300" aria-label="SAR"><path d="M750 1119C730 1163 716 1211 711 1262C711 1262 1136 1172 1136 1172C1156 1127 1169 1079 1174 1028C1174 1028 750 1119 750 1119ZM1136 901L1136 901C1156 857 1169 809 1174 758C1174 758 843 828 843 828C843 828 843 693 843 693C843 693 1136 631 1136 631C1156 587 1169 538 1174 488C1174 488 843 558 843 558C843 558 843 72 843 72C793 100 748 138 711 183C711 183 711 586 711 586C711 586 579 614 579 614C579 614 579 6 579 6C528 34 483 72 447 117C447 117 447 642 447 642C447 642 151 705 151 705C131 750 117 798 112 849C112 849 447 777 447 777C447 777 447 948 447 948C447 948 88 1024 88 1024C68 1068 55 1117 50 1167C50 1167 425 1088 425 1088C456 1081 482 1063 499 1038C499 1038 568 936 568 936L568 936C575 926 579 913 579 899C579 899 579 749 579 749C579 749 711 721 711 721C711 721 711 992 711 992C711 992 1136 901 1136 901Z"/></svg></b></div>
+</div>
+<p class="note" data-t="note"></p>
+<h2 data-t="pickDay"></h2>
+<div id="days" class="days" role="group"></div>
+<h2 data-t="pickTime"></h2>
+<div id="slots" class="slots"></div>
+<div id="mineSec" hidden><h2 data-t="mine"></h2><ul id="mineList" class="list"></ul></div>
+<h2 data-t="bookedToday"></h2>
+<ul id="busy" class="list"></ul>
+</section>
+<section id="adminView" hidden>
+<div class="tabs chips" role="tablist">
+<button class="chip" id="tab_all" type="button" aria-pressed="true" data-t="tabAll"></button>
+<button class="chip" id="tab_perm" type="button" aria-pressed="false" data-t="tabPerm"></button>
+<button class="chip" id="tab_fees" type="button" aria-pressed="false" data-t="tabFees"></button>
+</div>
+<div id="pane_all"><ul id="allList" class="list"></ul></div>
+<div id="pane_fees" hidden><ul id="feeList" class="list"></ul></div>
+<div id="pane_perm" hidden>
+<h2 data-t="addPerm"></h2>
+<form id="permForm" class="grid" novalidate>
+<div class="two">
+<label><span data-t="name"></span><input id="pName" autocomplete="off" maxlength="60" required></label>
+<label><span data-t="phone"></span><input id="pPhone" type="tel" inputmode="tel" required></label>
+</div>
+<span class="lbl" data-t="weekdays"></span>
+<div id="pWd" class="wds" role="group"></div>
+<div class="two">
+<label><span data-t="game"></span><select id="pType"></select></label>
+<label><span data-t="players"></span><input id="pPlayers" type="number" min="1" max="100" value="4" inputmode="numeric"></label>
+</div>
+<div class="two">
+<label><span data-t="start"></span><select id="pStart"></select></label>
+<label><span data-t="length"></span><select id="pDur"></select></label>
+</div>
+<div class="two">
+<label><span data-t="from"></span><input id="pFrom" type="date"></label>
+<label><span data-t="howLong"></span><select id="pWeeks"></select></label>
+</div>
+<div class="msg" id="permMsg"></div>
+<button class="btn" type="submit" id="permSave" data-t="savePerm"></button>
+</form>
+<h2 data-t="permList"></h2>
+<ul id="permList" class="list"></ul>
+</div>
+</section>
+</main>
+<div class="veil" id="bookVeil" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+<div id="bookFormWrap">
+<h3 id="bookTitle" data-t="confirmTitle"></h3>
+<p class="muted" id="bookWhen"></p>
+<form id="bookForm" class="grid" style="border:0;padding:0;background:none" novalidate>
+<span class="lbl" data-t="game"></span>
+<div id="bTypes" class="types" role="group"></div>
+<span class="lbl" data-t="length"></span>
+<div id="bDurs" class="chips" role="group"></div>
+<label><span data-t="name"></span><input id="bName" autocomplete="name" maxlength="60" required></label>
+<div class="two">
+<label><span data-t="phone"></span><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" required></label>
+<label><span data-t="players"></span><input id="bPlayers" type="number" min="1" max="100" value="4" inputmode="numeric" required></label>
+</div>
+<p class="note small" data-t="note"></p>
+<div class="msg" id="bookMsg"></div>
+<div class="two keep">
+<button class="btn ghost" type="button" id="bookClose" data-t="back"></button>
+<button class="btn" type="submit" id="bookSave" data-t="book"></button>
+</div>
+</form>
+</div>
+<div id="bookDone" class="done" hidden>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--ok)"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3 data-t="doneTitle"></h3>
+<p class="muted" id="doneWhen"></p>
+<p class="muted" data-t="doneNote"></p>
+<button class="btn" type="button" id="doneClose" data-t="ok"></button>
+</div>
+</div>
+</div>
+<div class="veil" id="pinVeil" hidden>
+<div class="sheet" role="dialog" aria-modal="true">
+<h3 data-t="adminLogin"></h3>
+<form id="pinForm" class="grid" style="border:0;padding:0;background:none" novalidate>
+<label><span data-t="pin"></span><input id="pinInput" type="password" inputmode="numeric" autocomplete="off"></label>
+<div class="msg" id="pinMsg"></div>
+<div class="two keep">
+<button class="btn ghost" type="button" id="pinClose" data-t="back"></button>
+<button class="btn" type="submit" id="pinSave" data-t="enter"></button>
+</div>
+</form>
+</div>
+</div>
+<footer class="foot"><span>Chance Court · Jeddah</span></footer>
+<div id="toast" role="status"></div>
+<script src="logo.js"></script>
+<script src="i18n.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
