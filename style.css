@@ -80,3 +80,5 @@ input,select{min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;
 #allList .dayhead:first-child{margin-top:4px}
 .wds{display:flex;flex-wrap:wrap;gap:6px}.wds .chip{min-height:38px;padding:6px 12px;font-size:14px}
 .loading .slots{opacity:.5}
+
+.spin{display:inline-block;width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--sea);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-5px;margin-inline-end:10px}@keyframes sp{to{transform:rotate(360deg)}}
