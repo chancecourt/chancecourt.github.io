@@ -100,3 +100,5 @@ refresh(); loadMine();
 function applyLangStatic() { document.documentElement.lang = lang; document.documentElement.dir = t('dir'); document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); }); $('langBtn').textContent = t('other'); }
 
 if (!S.info) $('slots').innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="spin"></span>' + esc(t('loading')) + '</div>';
+
+if(!S.info){try{const c=JSON.parse(ls.get('courtWeek')||'null'),td=iso(new Date()),nd=new Date();if(c&&c.days){Object.keys(c.days).forEach(k=>{if(k<td)delete c.days[k];});if(c.days[td]){c.info.today=td;c.nowMin=nd.getHours()*60+nd.getMinutes();boot(c);}}}catch(e){}}new MutationObserver(()=>{if(!$('bookDone').hidden)$('bookVeil').firstElementChild.scrollTop=0;}).observe($('bookDone'),{attributes:true});
