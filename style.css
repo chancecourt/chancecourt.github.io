@@ -84,3 +84,5 @@ input,select{min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;
 .spin{display:inline-block;width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--sea);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-5px;margin-inline-end:10px}@keyframes sp{to{transform:rotate(360deg)}}
 
 .veil{align-items:center;padding:16px;height:100vh;height:100dvh}.sheet{border-radius:20px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:22px 18px}
+
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;direction:ltr}input[type=date]::-webkit-date-and-time-value{text-align:left}[dir=rtl] input[type=date]::-webkit-date-and-time-value{text-align:right}[dir=rtl] input[type=date]{text-align:right}
