@@ -98,3 +98,5 @@ if (p) { $('adminBtn').hidden = false; if (ls.get('courtMode') === 'admin') { S.
 refresh(); loadMine();
 })();
 function applyLangStatic() { document.documentElement.lang = lang; document.documentElement.dir = t('dir'); document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); }); $('langBtn').textContent = t('other'); }
+
+if (!S.info) $('slots').innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="spin"></span>' + esc(t('loading')) + '</div>';
