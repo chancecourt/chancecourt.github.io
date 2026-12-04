@@ -109,3 +109,6 @@ function renderMine(){const el=Math.floor((Date.now()-S.t0)/60000),list=S.mine.f
 T.en.short='Under 1 hour';T.ar.short=String.fromCharCode(0x623,0x642,0x644,32,0x645,0x646,32,0x633,0x627,0x639,0x629);
 (function(){const r=renderDay;renderDay=function(){r();const bl=S.days[S.date]||[];document.querySelectorAll('#slots .slot[disabled]').forEach(b=>{const s=+b.dataset.s;if(!bl.some(x=>s>=x.start&&s<x.start+x.duration)){const m=b.querySelector('small');if(m)m.textContent=t('short');}});};})();
 try{if(S.days&&S.date&&S.days[S.date])renderDay();}catch(e){}
+
+function chkAdm(){if(location.hash==='#admin'){history.replaceState(null,'',location.pathname+location.search);openAdmin();}}window.addEventListener('hashchange',chkAdm);setTimeout(chkAdm,0);
+$('logo').style.touchAction='manipulation';$('logo').onclick=()=>{const n=Date.now();taps=n-tapT<1500?taps+1:1;tapT=n;if(taps>=5){taps=0;openAdmin();}};
