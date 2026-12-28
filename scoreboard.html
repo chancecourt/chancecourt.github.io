@@ -29,6 +29,7 @@ body{font-family:Taj,sans-serif;color:#fff;position:relative;-webkit-user-select
 .ft .rt{display:flex;align-items:center;gap:20px;font-weight:800;font-size:25px;height:100%}
 .ft .rt .pv{direction:ltr;color:#C4D0DD;font-weight:700}
 .ft .tag{background:var(--sun);color:var(--navy);align-self:stretch;display:flex;align-items:center;padding:0 18px;margin-left:-20px;font-size:24px}
+.ft .mp{direction:ltr;font-weight:900;font-size:23px;letter-spacing:.05em;padding:0 20px}.ft .mp.r{margin:0 -20px 0 0}.ft .mp.r+.ti{margin:0 20px 0 auto}
 #lg{position:absolute;left:40px;top:36px;width:548px;filter:drop-shadow(0 0 2px rgba(6,14,26,.6)) drop-shadow(0 1px 9px rgba(6,14,26,.5)) drop-shadow(0 3px 38px rgba(6,14,26,.55))}#lg svg{width:548px;height:auto;display:block}
 #sp{position:absolute;left:40px;top:138px;width:548px;height:70px;background:#fff;border-radius:14px;padding:9px;box-shadow:0 10px 32px rgba(0,0,0,.4);display:none}#sp img{width:100%;height:100%;object-fit:contain;display:block}
 #pad{position:absolute;left:36px;right:36px;top:372px;height:560px;direction:ltr;font-weight:800}
@@ -87,10 +88,11 @@ function drawBoard(S,A,B,title){
   const side=(T,c,t)=>{const has=T.p1||T.p2;return`<div class="sd ${c}">${crest(T)}<div class="tx ${has?'':'solo'}"><div class=cl>${n(T.name)}${T.letter?n(T.letter,'lt'):''}</div>${has?`<div class=pl><span>${esc(T.p1)}</span><span>${esc(T.p2)}</span></div>`:''}</div></div>`};
   const past=[];for(let i=0;i<S.cur;i++)past.push(`${S.pts[i][1]} - ${S.pts[i][0]}`);
   const W=won(S,0)>won(S,1)?A:B;
-  const tag=mo?`الفائز ${W.name}`:S.over?`نهاية الشوط ${ORD[S.cur]}`:k?(k.match?'نقطة المباراة':'نقطة الشوط'):'';
+  const tag=mo?`الفائز ${W.name}`:S.over?`نهاية الشوط ${ORD[S.cur]}`:k&&!k.match?'نقطة الشوط':'';
+  const mp=t=>k&&k.match&&k.t===t?`<div class="tag mp ${t?'l':'r'}">${n('MATCH POINT')}</div>`:'';
   const tagL=mo?W.letter:'';
   $('#bd').innerHTML=`<div class=bar>${side(A,'a',0)}<div class=sc><div class="pt ${!S.over&&S.serve===0?'on':''}">${!S.over&&S.serve===0?BALL:''}${n(p[0])}</div><div class=sw>${n(won(S,0))}</div><div class=sw>${n(won(S,1))}</div><div class="pt ${!S.over&&S.serve===1?'on':''}">${!S.over&&S.serve===1?BALL:''}${n(p[1])}</div></div>${side(B,'b',1)}</div>
-  <div class=ft><div class=ti>${n(title)}</div><div class=rt>${S.over&&!mo?'':n('الشوط '+ORD[S.cur])}${past.map(x=>n(x,'pv')).join('')}${tag?`<div class=tag style="gap:8px">${n(tag)}${tagL?n(tagL):''}</div>`:''}</div></div>`;
+  <div class=ft>${mp(0)}<div class=ti>${n(title)}</div><div class=rt>${S.over&&!mo?'':n('الشوط '+ORD[S.cur])}${past.map(x=>n(x,'pv')).join('')}${tag?`<div class=tag style="gap:8px">${n(tag)}${tagL?n(tagL):''}</div>`:''}${mp(1)}</div></div>`;
   fit()}
 function fit(){ /* both sides the same width, as narrow as the longer name allows */
   const s=[...document.querySelectorAll('.sd')];
